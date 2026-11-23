@@ -66,6 +66,8 @@ class MobileNav {
   }
 
   animateHamburger() {
+    if (!this.hamburger) return;
+    this.hamburger.setAttribute("aria-expanded", String(this.isOpen));
     const bars = this.hamburger.querySelectorAll(".bar");
     if (this.isOpen) {
       bars[0].style.transform = "rotate(-45deg) translate(-5px, 6px)";
@@ -95,6 +97,14 @@ class MobileNav {
         !this.hamburger?.contains(e.target)
       ) {
         this.close();
+      }
+    });
+
+    // Escape closes the menu and hands focus back to the button
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && this.isOpen) {
+        this.close();
+        this.hamburger?.focus();
       }
     });
   }
@@ -240,6 +250,7 @@ class ContactModal {
   }
 
   open() {
+    this.opener = document.activeElement;
     this.modal.classList.add("active");
     document.body.style.overflow = "hidden";
     const firstInput = this.form.querySelector("input");
@@ -249,8 +260,30 @@ class ContactModal {
   }
 
   close() {
+    if (!this.modal.classList.contains("active")) return;
     this.modal.classList.remove("active");
     document.body.style.overflow = "";
+    // Hand focus back to whatever opened the dialog
+    this.opener?.focus?.();
+    this.opener = null;
+  }
+
+  // Keep Tab and Shift+Tab inside the open dialog
+  trapFocus(e) {
+    if (e.key !== "Tab") return;
+    const focusable = [
+      ...this.modal.querySelectorAll("input, textarea, button, a[href]"),
+    ].filter((el) => !el.disabled);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 
   bindModalEvents() {
@@ -264,6 +297,8 @@ class ContactModal {
     if (this.closeBtn) {
       this.closeBtn.addEventListener("click", () => this.close());
     }
+
+    this.modal.addEventListener("keydown", (e) => this.trapFocus(e));
 
     // Close on background click
     if (this.modal) {
@@ -400,20 +435,21 @@ class ContactForm {
       return false;
     }
 
-    // Spam detection - check for suspicious patterns
+    // Spam detection - check for suspicious patterns. Kept narrow on purpose:
+    // a real buyer may paste their site and a LinkedIn link, or write
+    // ordinary words like "winner".
     const spamPatterns = [
       /https?:\/\/[^\s]+/gi, // URLs
-      /\b(viagra|casino|lottery|winner|congratulations|click here|free money)\b/gi,
+      /\b(viagra|casino|lottery|click here|free money)\b/i,
       /(.)\1{10,}/, // Repeated characters
-      /[^\w\s@.-]/g, // Suspicious characters (allow basic punctuation)
     ];
 
     const fullText =
       `${data.name} ${data.subject} ${data.message}`.toLowerCase();
 
-    // Check for URLs (allow 1 max)
+    // Check for URLs (allow 3 max)
     const urlMatches = fullText.match(spamPatterns[0]);
-    if (urlMatches && urlMatches.length > 1) {
+    if (urlMatches && urlMatches.length > 3) {
       return false;
     }
 
@@ -439,7 +475,7 @@ class ContactForm {
 
   showValidationError() {
     this.showMessage(
-      "Please check your input. Make sure all fields are filled correctly and avoid suspicious content.",
+      "That didn't go through. Please check each field, or email giulio@weaver37.com directly.",
       "error"
     );
   }
@@ -456,14 +492,14 @@ class ContactForm {
 
   showSuccess() {
     this.showMessage(
-      "Thanks for connecting! I’ll follow up with you shortly.",
+      "Sent. I’ll reply by email to set up a call.",
       "success"
     );
   }
 
   showError() {
     this.showMessage(
-      "Sorry, there was an error sending your message. Please try again.",
+      "Sorry, your message didn't send. Please try again, or email giulio@weaver37.com directly.",
       "error"
     );
   }
@@ -493,6 +529,8 @@ class ContactForm {
     // Create toast message
     const toast = document.createElement("div");
     toast.className = `toast-message ${type}`;
+    // Announce the result to screen readers
+    toast.setAttribute("role", type === "error" ? "alert" : "status");
     toast.textContent = text;
     toast.style.cssText = `
             padding: 1rem 1.5rem;
@@ -611,19 +649,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   new PerformanceOptimizer();
   // Hero entrance animation is pure CSS (.hero-line / riseIn in styles.css)
-});
-
-// Add keyboard navigation support
-document.addEventListener("keydown", (e) => {
-  // ESC key closes mobile menu
-  if (e.key === "Escape") {
-    const mobileNav = document.querySelector(".nav-menu.active");
-    if (mobileNav) {
-      mobileNav.classList.remove("active");
-    }
-
-    // ESC key also closes contact modal (handled in ContactModal class)
-  }
 });
 
 // Smooth scroll polyfill for older browsers

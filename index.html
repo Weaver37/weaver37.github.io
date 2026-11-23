@@ -3,23 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Weaver37 | Giulio De Luise — Fractional CTO · AI-Native Engineering</title>
+    <title>Weaver37 | Agents ship more code, not more confidence — Giulio De Luise</title>
     <meta
       name="description"
-      content="Fractional CTO for teams building with AI agents. Giulio De Luise helps you redesign how engineering works when code is cheap and judgment is not. Fully remote."
+      content="For product teams building with AI agents: more code ships, but not more confidence. Giulio De Luise, fractional CTO, helps you rebuild how engineering works when code is cheap and judgment is not. Fully remote."
     />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Weaver37" />
-    <meta property="og:title" content="Weaver37 | Giulio De Luise — Fractional CTO · AI-Native Engineering" />
+    <meta property="og:title" content="Weaver37 | Agents ship more code, not more confidence — Giulio De Luise" />
     <meta
       property="og:description"
-      content="Code is cheap. Judgment is not. Fractional technical leadership for teams building with agents."
+      content="Code is cheap. Judgment is not. Hands-on technical leadership for product teams building with agents."
     />
     <meta property="og:url" content="https://weaver37.com/" />
     <meta property="og:image" content="https://weaver37.com/weaver37-logo.jpg" />
     <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://weaver37.com/" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,16 +32,25 @@
     <script
       type="text/javascript"
       src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+      defer
     ></script>
     <script type="text/javascript">
-      (function () {
-        emailjs.init("xeI85NfU_pVidToc6");
-      })();
+      // The SDK is deferred so it doesn't block first paint; deferred scripts
+      // have run by DOMContentLoaded.
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.emailjs) emailjs.init("xeI85NfU_pVidToc6");
+      });
     </script>
     <script>
       // Set theme immediately to prevent flash
       (function () {
-        const theme = localStorage.getItem("theme") || "dark";
+        // Scroll-reveal styles only apply under .js, so content stays visible
+        // when scripts don't run.
+        document.documentElement.classList.add("js");
+        let theme = "dark";
+        try {
+          theme = localStorage.getItem("theme") || "dark";
+        } catch (e) {}
         document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
@@ -66,7 +76,7 @@
           />
           <span class="logo-text">Weaver37</span>
         </a>
-        <ul class="nav-menu">
+        <ul class="nav-menu" id="nav-menu">
           <li class="nav-item">
             <a href="#work" class="nav-link">What I do</a>
           </li>
@@ -118,11 +128,17 @@
             </button>
           </li>
         </ul>
-        <div class="hamburger" aria-hidden="true">
+        <button
+          class="hamburger"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
-        </div>
+        </button>
       </div>
     </nav>
 
@@ -131,27 +147,35 @@
       <div class="container hero-content">
         <p class="eyebrow hero-eyebrow">
           <span class="status-dot" aria-hidden="true"></span>
-          Fractional CTO · AI-Native Engineering
+          For product teams building with AI agents
         </p>
         <h1 class="hero-title">
           <span class="hero-line"
-            >Code is cheap<span class="accent-period">.</span></span
+            >Agents ship more code<span class="accent-period">.</span></span
           >
           <span class="hero-line"
-            >Judgment is not<span class="accent-period">.</span></span
+            >Not more confidence<span class="accent-period">.</span></span
           >
         </h1>
         <div class="hero-subtitle">
           <p>
-            I'm Giulio De Luise. I help teams rebuild how they engineer as
-            agents write more of the code.
+            I'm Giulio De Luise. I help product teams rebuild how they
+            engineer, so what agents write is safe to ship.
           </p>
-          <p>Hands-on. One to three days a week. Fully remote.</p>
+          <p>
+            Hands-on, fully remote, alongside your CTO or engineering lead.
+          </p>
         </div>
         <div class="hero-cta">
-          <button class="btn btn-primary open-contact-modal">
+          <!-- A mailto link so it still works without scripts; ContactModal
+               intercepts the click and opens the form instead. -->
+          <a
+            class="btn btn-primary open-contact-modal"
+            href="mailto:giulio@weaver37.com"
+          >
             Discuss your situation
-          </button>
+          </a>
+          <span class="cta-note">30 minutes. No pitch.</span>
         </div>
       </div>
     </header>
@@ -178,7 +202,7 @@
               </div>
               <ul class="service-features">
                 <li>Repos built for people and agents</li>
-                <li>Shared specs, tools and evals</li>
+                <li>Shared specs, tools and checks</li>
               </ul>
             </div>
           </article>
@@ -214,7 +238,7 @@
                 </p>
               </div>
               <ul class="service-features">
-                <li>Permissions, evals and cost tracking</li>
+                <li>Permissions, quality checks and cost tracking</li>
                 <li>Rollback, audit and human sign-off</li>
               </ul>
             </div>
@@ -283,12 +307,11 @@
         <div class="when-header scroll-animate">
           <p class="eyebrow">03 — When to call me</p>
           <h2 class="section-title">
-            Your engineering changed. Your operating model didn't.
+            The tools changed. The way the team works didn't.
           </h2>
         </div>
         <div class="when-groups">
           <div class="when-group scroll-animate">
-            <h3 class="when-group-title">Building a product</h3>
             <ol class="when-list">
               <li class="when-item">
                 <span class="when-index">01</span>
@@ -296,30 +319,29 @@
               </li>
               <li class="when-item">
                 <span class="when-index">02</span>
+                <p>Code arrives faster than anyone can review it</p>
+              </li>
+              <li class="when-item">
+                <span class="when-index">03</span>
                 <p>A prototype works and now must work in production</p>
               </li>
               <li class="when-item">
-                <span class="when-index">03</span>
-                <p>You need a senior technical lead before a full-time CTO</p>
+                <span class="when-index">04</span>
+                <p>Everyone uses AI, but the roadmap isn't moving faster</p>
+              </li>
+              <li class="when-item">
+                <span class="when-index">05</span>
+                <p>Each engineer uses agents their own way, and nothing is shared</p>
+              </li>
+              <li class="when-item">
+                <span class="when-index">06</span>
+                <p>Bugs reach customers that nobody remembers writing</p>
               </li>
             </ol>
-          </div>
-          <div class="when-group scroll-animate">
-            <h3 class="when-group-title">Delivering for clients</h3>
-            <ol class="when-list">
-              <li class="when-item">
-                <span class="when-index">01</span>
-                <p>You want to sell outcomes but still bill hours</p>
-              </li>
-              <li class="when-item">
-                <span class="when-index">02</span>
-                <p>Every project rebuilds the same context from scratch</p>
-              </li>
-              <li class="when-item">
-                <span class="when-index">03</span>
-                <p>Everyone uses AI, but margins haven't moved</p>
-              </li>
-            </ol>
+            <p class="when-note">
+              Not a fit if you need extra hands to write code. I'm not extra
+              capacity.
+            </p>
           </div>
         </div>
       </div>
@@ -342,7 +364,10 @@
           </div>
           <div class="faq-item scroll-animate">
             <h3>Will agents replace my engineers?</h3>
-            <p>No. Their work moves upstream. You get more from the team you have.</p>
+            <p>
+              That isn't the aim. Their work moves upstream, and you get more
+              from the team you have.
+            </p>
           </div>
           <div class="faq-item scroll-animate">
             <h3>We already have a CTO. Does this help?</h3>
@@ -351,13 +376,17 @@
           <div class="faq-item scroll-animate">
             <h3>How do you charge?</h3>
             <p>
-              A monthly retainer, agreed upfront. Mostly cash, sometimes equity.
-              Part can be tied to results.
+              A monthly retainer, agreed upfront, for an agreed outcome rather
+              than a count of days. Mostly cash, sometimes equity. Part can be
+              tied to results.
             </p>
           </div>
           <div class="faq-item scroll-animate">
             <h3>What happens when you leave?</h3>
-            <p>Nothing breaks. Everything lives inside your organisation.</p>
+            <p>
+              The specs, tools and decisions stay in your repos, with owners on
+              your team. Nothing depends on me being there.
+            </p>
           </div>
           <div class="faq-item scroll-animate">
             <h3>Remote or on-site?</h3>
@@ -387,11 +416,18 @@
         </div>
         <div class="contact-side">
           <p class="contact-ask">Tell me what's changing and what's breaking.</p>
-          <p class="contact-promise">If it's a fit, we start small and prove it.</p>
+          <p class="contact-promise">
+            Half an hour on a call, and no pitch. You leave with my read on the
+            problem, whether or not we work together. If it's a fit, we start
+            small and prove it.
+          </p>
           <div class="contact-actions">
-            <button class="btn btn-primary btn-lg open-contact-modal">
+            <a
+              class="btn btn-primary btn-lg open-contact-modal"
+              href="mailto:giulio@weaver37.com"
+            >
               Discuss your situation
-            </button>
+            </a>
             <div class="contact-methods">
               <a class="contact-method" href="mailto:giulio@weaver37.com">
                 <svg
@@ -436,13 +472,23 @@
     </section>
 
     <!-- Contact Modal -->
-    <div id="contactModal" class="modal">
+    <div
+      id="contactModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contactModalTitle"
+    >
       <div class="modal-content">
         <div class="modal-header">
-          <h3>Discuss your situation</h3>
+          <h3 id="contactModalTitle">Discuss your situation</h3>
           <button class="close-modal" aria-label="Close">&times;</button>
         </div>
         <form class="contact-form" id="contactForm">
+          <p class="form-intro">
+            Tell me what you're dealing with. I'll reply by email to set up a
+            30-minute call.
+          </p>
           <div class="form-group">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required />

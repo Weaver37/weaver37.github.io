@@ -13,7 +13,7 @@
   --btn-text: #ffffff;
   --text-primary: #191b1f;
   --text-secondary: #52565f;
-  --text-muted: #9195a0;
+  --text-muted: #666a74; /* 4.76:1 on --bg-secondary, AA for small text */
   --bg-primary: #faf9f7;
   --bg-secondary: #f2f0ec;
   --bg-tertiary: #e9e6e0;
@@ -45,7 +45,7 @@
   --btn-text: #0b0d10;
   --text-primary: #f2f3f5;
   --text-secondary: #a4aab6;
-  --text-muted: #666d7a;
+  --text-muted: #838a96; /* 5.31:1 on --bg-secondary, AA for small text */
   --bg-primary: #0b0d10;
   --bg-secondary: #111419;
   --bg-tertiary: #191d24;
@@ -195,6 +195,8 @@ body::after {
   font-weight: 500;
   transition: color 0.15s ease;
   position: relative;
+  /* inline-block gives the link its full line height as a tap target */
+  display: inline-block;
 }
 
 .nav-link:hover {
@@ -206,7 +208,7 @@ body::after {
   position: absolute;
   width: 0;
   height: 1.5px;
-  bottom: -5px;
+  bottom: -2px;
   left: 0;
   background: var(--accent);
   transition: width 0.2s ease;
@@ -252,7 +254,12 @@ body::after {
   display: none;
   flex-direction: column;
   cursor: pointer;
-  padding: 0.5rem 0;
+  /* Padding makes a 38px tap target; the negative margin keeps the bars
+     aligned with the container edge */
+  padding: 0.5rem;
+  margin-right: -0.5rem;
+  background: none;
+  border: none;
 }
 
 .bar {
@@ -416,6 +423,11 @@ body::after {
   align-items: center;
 }
 
+.cta-note {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
 /* Buttons */
 .btn {
   padding: 0.8125rem 1.75rem;
@@ -424,6 +436,7 @@ body::after {
   font-family: inherit;
   font-weight: 600;
   font-size: 1rem;
+  line-height: 1.25; /* same height whether the .btn is a link or a button */
   transition: background-color 0.15s ease, border-color 0.15s ease,
     color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   display: inline-flex;
@@ -741,6 +754,12 @@ body::after {
   color: var(--text-primary);
 }
 
+.when-note {
+  margin-top: 1.5rem;
+  font-size: 0.9875rem;
+  color: var(--text-secondary);
+}
+
 /* FAQ Section */
 .faq {
   padding: 7rem 0;
@@ -951,6 +970,12 @@ body::after {
   width: 100%;
 }
 
+.form-intro {
+  margin-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
 .form-group {
   margin-bottom: 1.125rem;
 }
@@ -1068,6 +1093,7 @@ body::after {
   font-size: 0.9375rem;
   text-decoration: none;
   transition: color 0.15s ease;
+  display: inline-block;
 }
 
 .footer-links a:hover {
@@ -1128,10 +1154,13 @@ body::after {
     transition: 0.25s;
     padding: 2rem 0;
     gap: 0;
+    /* Hidden, not just off-screen, so closed links take no keyboard focus */
+    visibility: hidden;
   }
 
   .nav-menu.active {
     left: 0;
+    visibility: visible;
   }
 
   .nav-menu li {
@@ -1191,6 +1220,11 @@ body::after {
 }
 
 @media (max-width: 480px) {
+  /* Scales with the viewport so each headline sentence stays on one line */
+  .hero-title {
+    font-size: 7.6vw;
+  }
+
   .hero-subtitle {
     font-size: 1.0625rem;
   }
@@ -1230,15 +1264,16 @@ body::after {
   animation: fadeInUp 0.5s ease-out;
 }
 
-/* Scroll animations */
-.scroll-animate {
+/* Scroll animations — only hidden when scripts run (.js is set in <head>),
+   so the content is readable without JavaScript */
+.js .scroll-animate {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.scroll-animate.animate {
+.js .scroll-animate.animate {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1284,7 +1319,7 @@ body::after {
     scroll-behavior: auto;
   }
 
-  .scroll-animate,
+  .js .scroll-animate,
   .fade-in-up,
   .modal.active,
   .modal-content,
