@@ -143,17 +143,12 @@
       {
         "name": "ease-arrive",
         "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Hero entrance (0.7s) and scroll reveal (0.6s)."
+        "purpose": "Hero entrance (0.45s) and scroll reveal (0.6s)."
       },
       {
         "name": "ease-respond",
         "value": "0.15s ease",
         "purpose": "Hover, focus and press on controls."
-      },
-      {
-        "name": "ping",
-        "value": "2.6s cubic-bezier(0, 0, 0.2, 1) infinite",
-        "purpose": "Status dot, the only loop."
       }
     ],
     "breakpoints": [
@@ -192,9 +187,9 @@
       "name": "Eyebrow",
       "kind": "chip",
       "refersTo": "eyebrow",
-      "description": "Mono uppercase label above a heading; carries the status dot in the hero.",
-      "html": "<p class=\"ds-eyebrow\"><span class=\"ds-eyebrow-dot\"></span>Independent technology &amp; AI consulting</p>",
-      "css": ".ds-eyebrow { display: flex; align-items: center; gap: 0.625rem; margin: 0; font: 500 0.8125rem 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #838a96; } .ds-eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 0 4px rgb(45 212 191 / 0.1); }"
+      "description": "Mono uppercase label above a heading.",
+      "html": "<p class=\"ds-eyebrow\">Independent technology &amp; AI consulting</p>",
+      "css": ".ds-eyebrow { margin: 0; font: 500 0.8125rem 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #838a96; }"
     },
     {
       "name": "Field",
@@ -228,7 +223,7 @@
       "Near-black and warm off-white grounds; depth comes from tone, not shadow.",
       "Heavy, tight sans headlines against relaxed body text.",
       "Monospace only for labels and indices, never for prose.",
-      "Texture kept to two quiet layers: a fading dot grid in the hero and a film grain over everything.",
+      "Texture kept to two quiet layers: a fading dot grid in the hero and a film grain over everything. No glows, no gradient text.",
       "Motion happens once, on arrival, then the page holds still."
     ],
     "rules": [
@@ -250,7 +245,7 @@
     ],
     "dos": [
       "Do use the existing custom properties (`--accent`, `--bg-primary`, `--text-secondary`, and the rest) so both themes work without extra code.",
-      "Do keep teal for actions, indices and the status dot.",
+      "Do keep teal for actions and indices.",
       "Do alternate section bands between `background` and `surface`, divided by a 1px rule.",
       "Do give each new section its own internal grid; reuse the 1160px container and the 7rem rhythm.",
       "Do keep body copy at 1.0625rem and cap its width under 38rem.",
@@ -261,7 +256,7 @@
       "Don't add a second accent hue, or use teal as a section or card fill.",
       "Don't write colour literals in component rules.",
       "Don't set sentences in JetBrains Mono.",
-      "Don't add looping or scroll-linked animation beyond the status dot.",
+      "Don't add looping or scroll-linked animation, a gradient on text, or a glow behind content.",
       "Don't use `transition: all`, or animate layout properties such as `left`, `width` or `height`.",
       "Don't put a card inside a card, or add a one-sided coloured border to a rounded box.",
       "Don't introduce an icon font, a framework or a build step; the site is three static files."

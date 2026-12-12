@@ -52,18 +52,23 @@ class MobileNav {
     this.hamburger = document.querySelector(".hamburger");
     this.navMenu = document.querySelector(".nav-menu");
     this.navLinks = document.querySelectorAll(".nav-link");
+    this.navbar = document.querySelector(".navbar");
     this.bindEvents();
   }
 
   toggle() {
-    this.isOpen = !this.isOpen;
-    this.navMenu.classList.toggle("active");
-    this.animateHamburger();
+    this.setOpen(!this.isOpen);
   }
 
   close() {
-    this.isOpen = false;
-    this.navMenu.classList.remove("active");
+    this.setOpen(false);
+  }
+
+  setOpen(open) {
+    this.isOpen = open;
+    this.navMenu.classList.toggle("active", open);
+    // The navbar turns solid behind the open panel (styles.css)
+    this.navbar?.classList.toggle("menu-open", open);
     this.animateHamburger();
   }
 
@@ -222,6 +227,7 @@ class ContactModal {
     this.opener = document.activeElement;
     this.modal.classList.add("active");
     document.body.style.overflow = "hidden";
+    this.setBackgroundInert(true);
     const firstInput = this.form.querySelector("input");
     if (firstInput) {
       firstInput.focus();
@@ -232,9 +238,18 @@ class ContactModal {
     if (!this.modal.classList.contains("active")) return;
     this.modal.classList.remove("active");
     document.body.style.overflow = "";
+    this.setBackgroundInert(false);
     // Hand focus back to whatever opened the dialog
     this.opener?.focus?.();
     this.opener = null;
+  }
+
+  // While the dialog is open the page behind it is inert, so neither the
+  // keyboard nor a screen reader can wander into it
+  setBackgroundInert(inert) {
+    document
+      .querySelectorAll(".navbar, main, .footer")
+      .forEach((el) => (el.inert = inert));
   }
 
   // Keep Tab and Shift+Tab inside the open dialog

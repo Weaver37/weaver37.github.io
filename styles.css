@@ -28,13 +28,10 @@
   --shadow-md: 0 6px 20px -8px rgb(20 18 12 / 0.14);
 
   /* Decorative effects — kept dim in light mode */
-  --glow-hero: rgba(15, 118, 110, 0.09);
   --glow-section: rgba(15, 118, 110, 0.06);
   --spotlight-glow: rgba(15, 118, 110, 0.05);
   --spotlight-border: rgba(15, 118, 110, 0.28);
   --grain-opacity: 0.028;
-  --headline-from: #14161a;
-  --headline-to: #454a53;
 
   /* Kept for compatibility with existing markup/scripts */
   --primary-color: var(--accent);
@@ -60,13 +57,10 @@
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
   --shadow-md: 0 6px 20px -8px rgb(0 0 0 / 0.55);
 
-  --glow-hero: rgba(45, 212, 191, 0.13);
   --glow-section: rgba(45, 212, 191, 0.07);
   --spotlight-glow: rgba(45, 212, 191, 0.06);
   --spotlight-border: rgba(45, 212, 191, 0.32);
   --grain-opacity: 0.05;
-  --headline-from: #f6f7f9;
-  --headline-to: #a7aeba;
 }
 
 html {
@@ -164,6 +158,11 @@ body::after {
   color: var(--text-secondary);
 }
 
+/* Keeps a hyphenated word on one line */
+.nowrap {
+  white-space: nowrap;
+}
+
 .accent-period {
   color: var(--accent);
 }
@@ -184,6 +183,18 @@ body::after {
   backdrop-filter: blur(14px) saturate(1.6);
   -webkit-backdrop-filter: blur(14px) saturate(1.6);
   border-bottom-color: var(--border-color);
+}
+
+/* Solid behind the open mobile menu, so the panel and the bar read as one */
+.navbar.menu-open {
+  background: var(--bg-primary);
+}
+
+/* Without scripts the menu button and theme toggle cannot work, so they are
+   not shown; the footer repeats the section links */
+html:not(.js) .hamburger,
+html:not(.js) .theme-toggle {
+  display: none;
 }
 
 .nav-container {
@@ -265,6 +276,14 @@ body::after {
   cursor: pointer;
   color: var(--text-secondary);
   transition: border-color 0.15s ease, color 0.15s ease;
+  position: relative;
+}
+
+/* 44px hit area around the 36px button */
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
 }
 
 .theme-toggle:hover {
@@ -289,10 +308,10 @@ body::after {
   display: none;
   flex-direction: column;
   cursor: pointer;
-  /* Padding makes a 38px tap target; the negative margin keeps the bars
+  /* Padding makes a 44px tap target; the negative margin keeps the bars
      aligned with the container edge */
-  padding: 0.5rem;
-  margin-right: -0.5rem;
+  padding: 0.6875rem;
+  margin-right: -0.6875rem;
   background: none;
   border: none;
 }
@@ -307,7 +326,8 @@ body::after {
 
 /* Hero Section */
 .hero {
-  min-height: 92vh;
+  /* Short enough that the next section shows on the first screen */
+  min-height: 80vh;
   display: flex;
   align-items: center;
   padding: 9rem 0 5rem;
@@ -326,114 +346,47 @@ body::after {
   pointer-events: none;
 }
 
-/* Ambient accent glow behind the headline */
-.hero::after {
-  content: "";
-  position: absolute;
-  top: -22%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(920px, 100vw);
-  height: 640px;
-  background: radial-gradient(ellipse 50% 50% at center, var(--glow-hero), transparent 70%);
-  pointer-events: none;
-}
-
+/* Shares the page container, so hero text starts on the same left edge as
+   the logo and every section title */
 .hero-content {
   position: relative;
   width: 100%;
-  max-width: 54rem;
-}
-
-.hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-}
-
-.status-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
-/* Radar ping on the availability dot */
-.status-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  70%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 10.5vw, 4.75rem);
+  font-size: clamp(2.25rem, 10.5vw, 5.5rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
   margin-bottom: 1.75rem;
 }
 
-/* Editorial gradient-clipped headline; accent periods keep their color */
 .hero-line {
   display: block;
-  background: linear-gradient(180deg, var(--headline-from), var(--headline-to));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--text-primary);
 }
 
-.hero-line .accent-period {
-  -webkit-text-fill-color: var(--accent);
-  color: var(--accent);
-}
-
-/* Staged hero entrance — one fade-rise, then static */
+/* Hero entrance — the headline is there from the first paint; the lines
+   around it rise in once, quickly, then the page holds still */
 .hero-eyebrow,
-.hero-line,
 .hero-subtitle,
 .hero-cta {
   opacity: 0;
-  animation: riseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.hero-line:nth-child(1) {
-  animation-delay: 0.1s;
-}
-
-.hero-line:nth-child(2) {
-  animation-delay: 0.2s;
+  animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .hero-subtitle {
-  animation-delay: 0.3s;
+  animation-delay: 0.06s;
 }
 
 .hero-cta {
-  animation-delay: 0.4s;
+  animation-delay: 0.12s;
 }
 
 @keyframes riseIn {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -462,6 +415,7 @@ body::after {
 .hero-tagline {
   color: var(--text-primary);
   font-weight: 600;
+  text-wrap: balance;
 }
 
 /* Buttons */
@@ -946,8 +900,9 @@ body::after {
   color: var(--text-secondary);
   cursor: pointer;
   padding: 0;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  margin-right: -0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1110,7 +1065,7 @@ body::after {
 @media (max-width: 960px) {
   .hero {
     min-height: 0;
-    padding: 8rem 0 4rem;
+    padding: clamp(5.5rem, 14vh, 8rem) 0 4rem;
   }
 
   .services-grid {
@@ -1220,8 +1175,26 @@ body::after {
     white-space: nowrap;
   }
 
-  .container {
+  .container,
+  .nav-container {
     padding: 0 1.25rem;
+  }
+}
+
+/* Short screens (a phone on its side): keep the button on the first screen */
+@media (max-height: 500px) {
+  .hero {
+    min-height: 0;
+    padding: 5rem 0 2.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 1.5rem;
   }
 }
 
@@ -1309,18 +1282,12 @@ body::after {
   .modal.active,
   .modal-content,
   .hero-eyebrow,
-  .hero-line,
   .hero-subtitle,
   .hero-cta {
     animation: none;
     transition: none;
     opacity: 1;
     transform: none;
-  }
-
-  .status-dot::after {
-    animation: none;
-    opacity: 0;
   }
 
   .nav-menu,
@@ -1332,15 +1299,6 @@ body::after {
   .spotlight-card::before,
   .spotlight-card::after {
     display: none;
-  }
-}
-
-/* Forced colors drop the gradient, so give the headline a real text color */
-@media (forced-colors: active) {
-  .hero-line {
-    background: none;
-    -webkit-text-fill-color: currentColor;
-    color: CanvasText;
   }
 }
 

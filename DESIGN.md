@@ -31,7 +31,7 @@ colors:
 typography:
   display:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: 4.75rem
+    fontSize: 5.5rem
     fontWeight: 800
     lineHeight: 1.08
     letterSpacing: -0.035em
@@ -191,7 +191,7 @@ off-white instead of pure white, and every value has a counterpart in both.
 - Heavy, tight sans headlines against relaxed body text.
 - Monospace only for labels and indices, never for prose.
 - Texture kept to two quiet layers: a fading dot grid in the hero and a film
-  grain over everything.
+  grain over everything. No glows, no gradient text.
 - Motion happens once, on arrival, then the page holds still.
 
 ## Colors
@@ -204,7 +204,7 @@ them (`primary` is `--accent`, `background` is `--bg-primary`, `surface` is
 ### Primary
 
 - **Signal Teal** (`primary`): the call-to-action button, the full stop after
-  the headline, index numbers, the status dot, focus rings and text selection.
+  the headline, index numbers, focus rings and text selection.
   Bright mint on dark, deep teal on light, so it passes AA on both grounds.
 - **Signal Teal, strong** (`primary-strong`): hover state of the primary
   button only.
@@ -247,8 +247,9 @@ numbers and list indices.
 
 ### Hierarchy
 
-- **Display** (800, `clamp(2.5rem, 10.5vw, 4.75rem)`, line-height 1.08,
-  tracking -0.035em): the hero headline only. Ends in a teal full stop.
+- **Display** (800, `clamp(2.25rem, 10.5vw, 5.5rem)`, line-height 1.08,
+  tracking -0.035em): the hero headline only. Solid `text`, never a
+  gradient. Ends in a teal full stop.
 - **Headline** (700, `clamp(1.875rem, 3.6vw, 2.75rem)`, line-height 1.15,
   tracking -0.025em, balanced wrap): section titles. The closing "Let's talk"
   runs slightly larger and at 800.
@@ -279,8 +280,10 @@ A single centred column, 1160px at most, with 2rem side gutters (1.25rem under
 Sections vary their internal grid instead of repeating one: stacked full-width
 cards split 0.7fr / 1.3fr (What I do), a sticky heading beside a ruled list
 (Where I can help), four ruled columns (How I work), prose beside a sticky rail
-(About), and a two-column close (Contact). The hero is left-aligned and capped
-at 54rem.
+(About), and a two-column close (Contact). The hero is a single left-aligned
+column on the same container, so its text starts on the same edge as the logo
+and every section title. It is at least 80vh tall, which leaves the top of the
+next section showing on the first screen.
 
 Breakpoints: 960px collapses two-column grids to one and How I work to two
 columns; 768px switches to the hamburger menu and tighter padding; 480px takes
@@ -308,16 +311,16 @@ translucent bar with a bottom rule once the page scrolls 20px.
 
 Softly rounded rectangles on a three-step scale: 8px for small controls (theme
 toggle, modal close), 10px for buttons and inputs, 14px for cards, the rail and
-the modal. The status dot is the only circle. Every surface that has an edge
+the modal. Every surface that has an edge
 has a full 1px border in `border`; there are no one-sided accent bars.
 
 ## Motion
 
 Motion marks arrival and response, nothing else.
 
-- **Hero entrance:** eyebrow, headline, copy and button rise 18px and fade in
-  over 0.7s with `cubic-bezier(0.22, 1, 0.36, 1)`, staggered 0.1s apart. Runs
-  once.
+- **Hero entrance:** the headline is there from the first paint. The eyebrow,
+  copy and button rise 12px and fade in over 0.45s with
+  `cubic-bezier(0.22, 1, 0.36, 1)`, staggered 0.06s apart. Runs once.
 - **Scroll reveal:** `.scroll-animate` elements rise 22px and fade in over 0.6s
   on the same curve the first time they enter the viewport. Only active when
   scripts run (the `.js` class), so content is visible without JavaScript.
@@ -325,8 +328,7 @@ Motion marks arrival and response, nothing else.
   Buttons lift 1px on hover and scale to 0.96 on press; service cards lift 3px.
 - **Cursor spotlight:** cards with `.spotlight-card` show a soft teal glow and
   a lit border segment that follow a fine pointer.
-- **Status dot:** a slow 2.6s ping, the only looping animation.
-- **Reduced motion:** every entrance, the ping and the spotlight are switched
+- **Reduced motion:** every entrance and the spotlight are switched
   off under `prefers-reduced-motion: reduce`; content is shown in its final
   state.
 
@@ -350,17 +352,17 @@ never `transition: all`.
 - **Ruled list** (`.when-list`, `.how-step`): items separated by 1px rules
   with a teal mono index. No card, no icon.
 - **Eyebrow** (`eyebrow`, `.eyebrow`): mono uppercase label in `text-muted`
-  above a heading. In the hero it carries the pulsing status dot.
+  above a heading.
 - **Navigation** (`.navbar`): brand mark and wordmark left, four text links and
   the theme toggle right. Links are `text-secondary`, turn `text` on hover and
   draw a 1.5px teal underline. Under 768px the links move into a full-width
   panel opened by the hamburger, which closes on Escape, on a link click and
   on an outside click.
 - **Theme toggle** (`icon-button`, `.theme-toggle`): 36px bordered square
-  showing the icon of the theme it switches to.
+  showing the icon of the theme it switches to, with a 44px hit area.
 - **Contact modal** (`.modal`): 480px dialog on a blurred dark scrim, 14px
-  radius. Focus moves to the first field, is trapped inside, and returns to
-  the opener on close.
+  radius. Focus moves to the first field, the page behind is inert, and focus
+  returns to the opener on close. The close button is a 44px target.
 - **Field** (`input`, `.form-group`): label above a bordered input, 10px
   radius, 16px text so iOS does not zoom. Focus turns the border teal and adds
   a soft 3px ring.
@@ -373,7 +375,7 @@ never `transition: all`.
 
 - **Do** use the existing custom properties (`--accent`, `--bg-primary`,
   `--text-secondary`, and the rest) so both themes work without extra code.
-- **Do** keep teal for actions, indices and the status dot.
+- **Do** keep teal for actions and indices.
 - **Do** alternate section bands between `background` and `surface`, divided
   by a 1px rule.
 - **Do** give each new section its own internal grid; reuse the 1160px
@@ -387,7 +389,8 @@ never `transition: all`.
 - **Don't** add a second accent hue, or use teal as a section or card fill.
 - **Don't** write colour literals in component rules.
 - **Don't** set sentences in JetBrains Mono.
-- **Don't** add looping or scroll-linked animation beyond the status dot.
+- **Don't** add looping or scroll-linked animation, a gradient on text, or a
+  glow behind content.
 - **Don't** use `transition: all`, or animate layout properties such as
   `left`, `width` or `height`.
 - **Don't** put a card inside a card, or add a one-sided coloured border to a
