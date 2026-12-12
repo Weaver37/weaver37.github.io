@@ -19,19 +19,28 @@
     />
     <meta property="og:url" content="https://weaver37.com/" />
     <meta property="og:image" content="https://weaver37.com/weaver37-logo.jpg" />
+    <meta property="og:image:alt" content="Weaver37 logo: the letters W37" />
     <meta name="twitter:card" content="summary" />
     <link rel="canonical" href="https://weaver37.com/" />
-    <link rel="stylesheet" href="styles.css" />
+    <!-- Matches --bg-primary; the theme script below and ThemeManager keep it
+         in step with the active theme. -->
+    <meta name="theme-color" content="#0b0d10" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Inter is a variable font: one weight range is one file, not five. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <!-- EmailJS SDK -->
+    <!-- EmailJS SDK, pinned to an exact version with an integrity hash. To
+         upgrade, change the version and recompute the hash:
+         curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A -->
     <script
       type="text/javascript"
-      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"
+      integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS"
+      crossorigin="anonymous"
       defer
     ></script>
     <script type="text/javascript">
@@ -52,10 +61,37 @@
           theme = localStorage.getItem("theme") || "dark";
         } catch (e) {}
         document.documentElement.setAttribute("data-theme", theme);
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) {
+          themeColor.setAttribute(
+            "content",
+            theme === "light" ? "#faf9f7" : "#0b0d10"
+          );
+        }
       })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Weaver37",
+        "url": "https://weaver37.com/",
+        "logo": "https://weaver37.com/weaver37-logo.jpg",
+        "image": "https://weaver37.com/weaver37-logo.jpg",
+        "description": "Independent technology and AI consulting. Practical help with software, AI and automation, focused on measurable results.",
+        "founder": {
+          "@type": "Person",
+          "name": "Giulio De Luise",
+          "jobTitle": "Independent technology and AI consultant",
+          "url": "https://weaver37.com/",
+          "sameAs": ["https://linkedin.com/in/giuliodeluise"]
+        },
+        "sameAs": ["https://linkedin.com/in/giuliodeluise"]
+      }
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Navigation -->
     <nav class="navbar">
       <div class="nav-container">
@@ -92,6 +128,7 @@
           <li class="nav-item">
             <button
               class="theme-toggle"
+              type="button"
               id="theme-toggle"
               aria-label="Toggle color theme"
             >
@@ -142,6 +179,7 @@
       </div>
     </nav>
 
+    <main id="main">
     <!-- Hero Section -->
     <header id="home" class="hero">
       <div class="container hero-content">
@@ -421,6 +459,7 @@
         </div>
       </div>
     </section>
+    </main>
 
     <!-- Contact Modal -->
     <div
@@ -433,7 +472,9 @@
       <div class="modal-content">
         <div class="modal-header">
           <h3 id="contactModalTitle">Let's talk</h3>
-          <button class="close-modal" aria-label="Close">&times;</button>
+          <button class="close-modal" type="button" aria-label="Close">
+            &times;
+          </button>
         </div>
         <form class="contact-form" id="contactForm">
           <p class="form-intro">
@@ -441,19 +482,46 @@
           </p>
           <div class="form-group">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" required />
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
           </div>
           <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" required />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              spellcheck="false"
+              required
+            />
           </div>
           <div class="form-group">
             <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" required />
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              autocomplete="off"
+              maxlength="200"
+              required
+            />
           </div>
           <div class="form-group">
             <label for="message">What are you trying to improve?</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              maxlength="2000"
+              required
+            ></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Send</button>
         </form>
@@ -465,6 +533,7 @@
       <div class="container footer-content">
         <img
           class="footer-logo logo-dark"
+          loading="lazy"
           src="w37-on-dark.png"
           alt=""
           width="50"
@@ -472,6 +541,7 @@
         />
         <img
           class="footer-logo logo-light"
+          loading="lazy"
           src="w37-on-light.png"
           alt=""
           width="50"

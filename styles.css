@@ -6,6 +6,9 @@
 }
 
 :root {
+  /* Tells the browser which palette to use for scrollbars and form controls */
+  color-scheme: light;
+
   /* Light theme colors */
   --accent: #0f766e;
   --accent-strong: #115e59;
@@ -39,6 +42,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --accent: #2dd4bf;
   --accent-strong: #5eead4;
   --accent-soft: rgba(45, 212, 191, 0.1);
@@ -67,6 +71,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor targets and focused elements stop clear of the fixed navbar */
+  scroll-padding-top: 68px;
 }
 
 body {
@@ -83,6 +89,35 @@ body {
 ::selection {
   background: var(--accent);
   color: var(--btn-text);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* No double-tap zoom delay on controls */
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Skip link — off-screen until it takes keyboard focus */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1200;
+  padding: 0.625rem 1rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--btn-text);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 /* Film-grain overlay — kills gradient banding, softens the "AI-slick" look */
@@ -267,7 +302,7 @@ body::after {
   height: 2px;
   background-color: var(--text-primary);
   margin: 3px 0;
-  transition: 0.25s;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 /* Hero Section */
@@ -460,7 +495,7 @@ body::after {
 }
 
 .btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.96);
 }
 
 .btn-lg {
@@ -862,6 +897,7 @@ body::after {
   z-index: 1100;
   inset: 0;
   background-color: rgba(8, 9, 11, 0.55);
+  overscroll-behavior: contain;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -883,6 +919,7 @@ body::after {
   max-width: 480px;
   max-height: 90vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   animation: slideIn 0.25s ease;
 }
 
@@ -959,14 +996,21 @@ body::after {
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: inherit;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   font-size: 16px;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
+.form-group input:hover,
+.form-group textarea:hover {
+  border-color: var(--border-strong);
+}
+
+/* The accent border plus a soft ring stands in for the default outline */
+.form-group input:focus-visible,
+.form-group textarea:focus-visible {
   outline: none;
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .form-group textarea {
@@ -1109,14 +1153,16 @@ body::after {
 
   .nav-menu {
     position: fixed;
-    left: -100%;
+    left: 0;
     top: 68px;
     flex-direction: column;
     background-color: var(--bg-primary);
     border-bottom: 1px solid var(--border-color);
     width: 100%;
     text-align: center;
-    transition: 0.25s;
+    /* Slides on transform, which the compositor handles without layout */
+    transform: translateX(-100%);
+    transition: transform 0.25s ease, visibility 0.25s;
     padding: 2rem 0;
     gap: 0;
     /* Hidden, not just off-screen, so closed links take no keyboard focus */
@@ -1124,7 +1170,7 @@ body::after {
   }
 
   .nav-menu.active {
-    left: 0;
+    transform: none;
     visibility: visible;
   }
 
@@ -1277,9 +1323,24 @@ body::after {
     opacity: 0;
   }
 
+  .nav-menu,
+  .bar,
+  .btn {
+    transition: none;
+  }
+
   .spotlight-card::before,
   .spotlight-card::after {
     display: none;
+  }
+}
+
+/* Forced colors drop the gradient, so give the headline a real text color */
+@media (forced-colors: active) {
+  .hero-line {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
   }
 }
 

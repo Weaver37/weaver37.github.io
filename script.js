@@ -1,17 +1,13 @@
-// DOM Elements (will be initialized after DOM loads)
-let themeToggle,
-  hamburger,
-  navMenu,
-  navLinks,
-  contactModal,
-  openModalBtn,
-  closeModalBtn,
-  contactForm;
-
 // Theme Management
 class ThemeManager {
   constructor() {
-    this.currentTheme = localStorage.getItem("theme") || "dark";
+    // Storage can throw when it is blocked (private modes, strict settings);
+    // the theme then simply isn't remembered.
+    let stored = null;
+    try {
+      stored = localStorage.getItem("theme");
+    } catch (e) {}
+    this.currentTheme = stored || "dark";
     this.init();
   }
 
@@ -23,7 +19,13 @@ class ThemeManager {
   setTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     this.currentTheme = theme;
-    localStorage.setItem("theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {}
+    // Browser chrome follows the page background (--bg-primary)
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "light" ? "#faf9f7" : "#0b0d10");
   }
 
   toggleTheme() {
@@ -106,39 +108,6 @@ class MobileNav {
         this.close();
         this.hamburger?.focus();
       }
-    });
-  }
-}
-
-// Smooth Scrolling
-class SmoothScroll {
-  constructor() {
-    this.init();
-  }
-
-  init() {
-    this.bindEvents();
-  }
-
-  scrollTo(target) {
-    const element = document.querySelector(target);
-    if (element) {
-      const offsetTop = element.offsetTop - 70; // Account for fixed navbar
-      window.scrollTo({
-        top: offsetTop,
-        behavior: "smooth",
-      });
-    }
-  }
-
-  bindEvents() {
-    // Handle navigation links
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        const target = link.getAttribute("href");
-        this.scrollTo(target);
-      });
     });
   }
 }
@@ -357,7 +326,7 @@ class ContactForm {
     // Show loading state
     const submitBtn = this.form.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
-    submitBtn.textContent = "Sending...";
+    submitBtn.textContent = "Sending…";
     submitBtn.disabled = true;
 
     try {
@@ -480,16 +449,6 @@ class ContactForm {
     );
   }
 
-  async simulateSubmission(data) {
-    // Keep this as fallback - remove when EmailJS is fully configured
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        console.log("Form submitted:", data);
-        resolve();
-      }, 1000);
-    });
-  }
-
   showSuccess() {
     this.showMessage(
       "Sent. I’ll reply by email to set up a call.",
@@ -555,7 +514,7 @@ class ContactForm {
       toast.style.transform = "translateX(0)";
     }, 10);
 
-    // Auto-remove after 4 seconds
+    // Auto-remove: errors stay longer, they carry the fallback email address
     setTimeout(() => {
       toast.style.transform = "translateX(100%)";
       setTimeout(() => {
@@ -563,7 +522,7 @@ class ContactForm {
           toast.remove();
         }
       }, 300);
-    }, 4000);
+    }, type === "error" ? 8000 : 4000);
 
     // Close modal after successful submission
     if (type === "success" && this.modal) {
@@ -578,67 +537,13 @@ class ContactForm {
   }
 }
 
-// Performance Optimization
-class PerformanceOptimizer {
-  constructor() {
-    this.init();
-  }
-
-  init() {
-    this.lazyLoadImages();
-    this.optimizeScrollEvents();
-  }
-
-  lazyLoadImages() {
-    const images = document.querySelectorAll("img[data-src]");
-
-    const imageObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          img.src = img.dataset.src;
-          img.removeAttribute("data-src");
-          imageObserver.unobserve(img);
-        }
-      });
-    });
-
-    images.forEach((img) => imageObserver.observe(img));
-  }
-
-  optimizeScrollEvents() {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          // Scroll-based animations go here
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-  }
-}
-
 // Initialize all components when DOM is loaded
 document.addEventListener("DOMContentLoaded", () => {
-  // Initialize DOM elements
-  themeToggle = document.getElementById("theme-toggle");
-  hamburger = document.querySelector(".hamburger");
-  navMenu = document.querySelector(".nav-menu");
-  navLinks = document.querySelectorAll(".nav-link");
-  contactModal = document.getElementById("contactModal");
-  openModalBtn = document.querySelector(".open-contact-modal");
-  closeModalBtn = document.querySelector(".close-modal");
-  contactForm = document.getElementById("contactForm");
-
-  // Initialize all components
+  // Initialize all components. In-page links scroll natively: CSS handles
+  // the smooth scroll and the navbar offset (scroll-behavior and
+  // scroll-padding-top on html), so the URL hash and focus follow the link.
   new ThemeManager();
   new MobileNav();
-  new SmoothScroll();
   new ScrollAnimations();
   new SpotlightCards();
   new NavbarScroll();
@@ -646,25 +551,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialize modal and form together
   const modal = new ContactModal();
   new ContactForm(modal);
-
-  new PerformanceOptimizer();
   // Hero entrance animation is pure CSS (.hero-line / riseIn in styles.css)
 });
-
-// Smooth scroll polyfill for older browsers
-if (!("scrollBehavior" in document.documentElement.style)) {
-  const smoothScrollPolyfill = document.createElement("script");
-  smoothScrollPolyfill.src =
-    "https://cdn.jsdelivr.net/gh/iamdustan/smoothscroll@master/src/smoothscroll.js";
-  document.head.appendChild(smoothScrollPolyfill);
-}
 
 // Export for potential module usage
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     ThemeManager,
     MobileNav,
-    SmoothScroll,
     ScrollAnimations,
     ContactForm,
     ContactModal,
